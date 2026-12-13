@@ -1,0 +1,75 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # npm Trusted Publishing (OIDC)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Resolve package from the tag
+        run: |
+          if [[ ! "$TAG" =~ ^([a-z0-9-]+)@([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)$ ]]; then
+            echo "::error::Tag must look like <package>@<version>, got '$TAG'"
+            exit 1
+          fi
+          name="${BASH_REMATCH[1]}"
+          version="${BASH_REMATCH[2]}"
+          dir="packages/$name"
+          if [[ ! -f "$dir/package.json" ]]; then
+            echo "::error::$dir does not exist"
+            exit 1
+          fi
+          if [[ "$(jq -r .version "$dir/package.json")" != "$version" ]]; then
+            echo "::error::Version in $dir/package.json does not match the tag"
+            exit 1
+          fi
+          dist_tag=latest
+          if [[ "$version" == *-* ]]; then dist_tag=next; fi
+          echo "DIR=$dir" >> "$GITHUB_ENV"
+          echo "DIST_TAG=$dist_tag" >> "$GITHUB_ENV"
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run build
+
+      - run: bun run check
+
+      - name: Pack
+        run: |
+          cp LICENSE "$DIR/"
+          cd "$DIR"
+          bun pm pack --destination "$RUNNER_TEMP/pack"
+
+      - name: Verify the core dependency
+        run: |
+          packed=$(tar -xzOf "$RUNNER_TEMP"/pack/*.tgz package/package.json | jq -r '.dependencies["@tokapu/core"] // empty')
+          if [[ -z "$packed" ]]; then exit 0; fi
+          if [[ "$packed" != "$(jq -r .version packages/core/package.json)" ]]; then
+            echo "::error::bun.lock is stale: run 'bun install' and commit it"
+            exit 1
+          fi
+          if ! npm view "@tokapu/core@$packed" version > /dev/null; then
+            echo "::error::Release core@$packed first"
+            exit 1
+          fi
+
+      - name: Publish
+        run: npm publish "$RUNNER_TEMP"/pack/*.tgz --access public --tag "$DIST_TAG"

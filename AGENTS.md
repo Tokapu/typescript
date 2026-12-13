@@ -60,3 +60,9 @@ Avoid files with hundreds of lines. Split them by responsibility (client, schema
 
 - Use `bun test`, in `tests/<package>/`.
 - Do not test everything: cover the most relevant data, services and functions.
+
+## Releases
+
+- Publishing a GitHub Release tagged `<package>@<version>` (for example `bcrp@0.1.0`) publishes that package to npm with Trusted Publishing. Pushes and tags alone do not publish.
+- The tag version must match the package's `package.json`. After changing a version, run `bun install` and commit `bun.lock`.
+- Release `core` before the SDKs that depend on its new version.
