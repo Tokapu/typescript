@@ -1,12 +1,38 @@
 {
-  "name": "typescript",
-  "module": "index.ts",
-  "type": "module",
+  "name": "tokapu",
   "private": true,
-  "devDependencies": {
-    "@types/bun": "latest"
+  "type": "module",
+  "license": "MIT",
+  "workspaces": {
+    "packages": [
+      "packages/*"
+    ],
+    "catalog": {
+      "@types/bun": "1.4.5",
+      "husky": "9.1.7",
+      "oxfmt": "0.82.0",
+      "oxlint": "1.97.0",
+      "typescript": "7.0.2",
+      "zod": "4.6.7"
+    }
   },
-  "peerDependencies": {
-    "typescript": "^7"
+  "scripts": {
+    "build": "bun run --filter './packages/*' build",
+    "typecheck": "tsc --project tsconfig.json",
+    "test": "bun test --pass-with-no-tests",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run test",
+    "clean": "rm -rf packages/*/dist",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "husky": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:"
   }
 }
