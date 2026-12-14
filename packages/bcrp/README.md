@@ -16,7 +16,7 @@ const { data } = await bcrp.getSeries({
 	from: "2026-10-1",
 	to: "2026-10-6",
 });
-// [{ code, title, name, decimals, observations: [{ period: "01.Oct.26", value: 3.452... }] }]
+// [{ code, title, name, decimals, observations: [{ period: "01.Oct.26", date: "2026-10-01", value: 3.452... }] }]
 ```
 
 | Field | Value |
@@ -24,6 +24,9 @@ const { data } = await bcrp.getSeries({
 | `codes` | 1 to 10 unique series codes. One request is sent per code. |
 | `from`, `to` | Both or neither (latest data). Annual `YYYY`, monthly `YYYY-M`, quarterly `YYYY-Q`, daily `YYYY-M-D`. |
 | `language` | `esp` (default) or `ing`; `ing` needs `from` and `to`. It only changes month names. |
+
+`period` is the name BCRP sends and `date` is the day the period starts: `Ago.2026` is
+`2026-08-01` and `T3.25` is `2025-07-01`.
 
 Pass `{ signal }` as the second argument to cancel.
 
@@ -54,6 +57,7 @@ All extend `BcrpError`, with `status`, `error` and `message`.
 | --- | --- |
 | `BcrpValidationError` | Invalid options or query |
 | `BcrpResponseError` | Unexpected response: unknown code, or request blocked |
+| `BcrpPeriodError` | BCRP sent a period name the SDK does not know |
 | `BcrpHttpError` | Status other than 200 |
 | `BcrpNetworkError` | BCRP could not be reached |
 | `BcrpTimeoutError` | No answer in `timeoutMs` |

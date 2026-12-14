@@ -50,3 +50,16 @@ Newest last. Secrets are written as `<redacted>`.
 | 44 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN99999ZZ/json` | 200 | Unknown code: empty HTML page |
 | 56 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM-PN01271PM/json/2015-1/2015-1` | 200 | Same series order for both code orders |
 | 57 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01271PM-PN01273PM/json/2015-1/2015-1` | 200 | Same series order for both code orders |
+| 58 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/metadata` | 200 | Catalog start dates per frequency |
+| 59 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN00001MM/json/2024-1/2024-12/esp` | 200 | Monthly names |
+| 60 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN00001MM/json/2024-1/2024-12/ing` | 200 | Monthly names |
+| 61 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04637PD/json/2025-1-1/2025-12-31/esp` | 200 | Daily names, September is Set |
+| 62 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04637PD/json/2025-1-1/2025-12-31/ing` | 200 | Daily names, September is Set |
+| 63 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN02436FQ/json/1998-1/2001-4/esp` | 200 | Outside the series range: empty |
+| 64 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN02436FQ/json/1998-1/2001-4/ing` | 200 | Outside the series range: empty |
+| 65 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api//json/1978-1/2001-4/esp` | 302 | Empty code |
+| 66 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api//json/1978-1/2001-4/ing` | 302 | Empty code |
+| 67 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD38022MQ/json/1978-1/2001-4/esp` | 200 | Quarters are T1 to T4 |
+| 68 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD38022MQ/json/1978-1/2001-4/ing` | 200 | Quarters are Q1 to Q4 |
+| 69 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04746FA/json/2020/2022/ing` | 200 | Annual names |
+| 71 | 2026-12-13 | `GET https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD38022MQ/json/1978-1/2018-4/ing` | 200 | JSON; the same request had just returned an HTML page |

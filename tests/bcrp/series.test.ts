@@ -22,7 +22,9 @@ describe("getSeries", () => {
 			["PN02", urls[0] ?? ""],
 			["PN01", urls[1] ?? ""],
 		]);
-		expect(data[0]?.observations).toEqual([{ period: "Ago.2026", value: 1.5 }]);
+		expect(data[0]?.observations).toEqual([
+			{ period: "Ago.2026", date: "2026-08-01", value: 1.5 },
+		]);
 	});
 
 	test("turns missing data into null", async () => {

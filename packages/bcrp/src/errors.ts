@@ -15,6 +15,15 @@ export class BcrpResponseError extends BcrpError {
 	}
 }
 
+export class BcrpPeriodError extends BcrpError {
+	constructor(period: string, options?: ErrorOptions) {
+		super(
+			{ status: 502, error: "UNKNOWN_PERIOD", message: `Unknown period "${period}"` },
+			options,
+		);
+	}
+}
+
 export class BcrpHttpError extends BcrpError {
 	constructor(status: number) {
 		super({ status, error: "HTTP_ERROR", message: `BCRP answered with status ${status}` });
