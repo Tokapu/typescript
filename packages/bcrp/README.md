@@ -30,6 +30,22 @@ Pass `{ signal }` as the second argument to cancel.
 Empty `observations` means BCRP has no data for that range. BCRP also answers this way when the
 period format does not match the frequency of the series.
 
+## Search the catalog
+
+```ts
+const { data, limit, offset } = await bcrp.searchSeries({ text: "tipo de cambio", frequency: "daily" });
+// data: [{ code, category, group, name, unit, source, frequency, updatedAt, startDate, endDate }]
+```
+
+| Field | Value |
+| --- | --- |
+| `text` | Words that must all appear in the code, name, group or category. Ignores case and accents. |
+| `frequency` | `daily`, `monthly`, `quarterly` or `annual`. |
+| `limit`, `offset` | 20 and 0 by default. |
+
+The first search downloads the catalog (about 7 MB); the client keeps it in memory. Create a new
+client to refresh it.
+
 ## Errors
 
 All extend `BcrpError`, with `status`, `error` and `message`.
