@@ -4,6 +4,49 @@ TypeScript SDK for the APIs of the Banco Central de Reserva del Perú (BCRP).
 
 > In development: not published yet.
 
+## Usage
+
+```ts
+import { createBcrpClient } from "@tokapu/bcrp";
+
+const bcrp = createBcrpClient(); // options: baseUrl, timeoutMs, fetch
+
+const { data } = await bcrp.getSeries({
+	codes: ["PD04637PD"],
+	from: "2026-10-1",
+	to: "2026-10-6",
+});
+// [{ code, title, name, decimals, observations: [{ period: "01.Oct.26", value: 3.452... }] }]
+```
+
+| Field | Value |
+| --- | --- |
+| `codes` | 1 to 10 unique series codes. One request is sent per code. |
+| `from`, `to` | Both or neither (latest data). Annual `YYYY`, monthly `YYYY-M`, quarterly `YYYY-Q`, daily `YYYY-M-D`. |
+| `language` | `esp` (default) or `ing`; `ing` needs `from` and `to`. It only changes month names. |
+
+Pass `{ signal }` as the second argument to cancel.
+
+Empty `observations` means BCRP has no data for that range. BCRP also answers this way when the
+period format does not match the frequency of the series.
+
+## Errors
+
+All extend `BcrpError`, with `status`, `error` and `message`.
+
+| Class | When |
+| --- | --- |
+| `BcrpValidationError` | Invalid options or query |
+| `BcrpResponseError` | Unexpected response: unknown code, or request blocked |
+| `BcrpHttpError` | Status other than 200 |
+| `BcrpNetworkError` | BCRP could not be reached |
+| `BcrpTimeoutError` | No answer in `timeoutMs` |
+| `BcrpAbortError` | Cancelled with `signal` |
+
+## Source
+
+Data from BCRPData. Cite the source when you reproduce it.
+
 ## License
 
 MIT

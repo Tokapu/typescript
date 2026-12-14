@@ -4,20 +4,9 @@
     "types": [
       "bun"
     ],
-    "paths": {
-      "@tokapu/core": [
-        "./packages/core/src/index.ts"
-      ],
-      "@tokapu/bcrp": [
-        "./packages/bcrp/src/index.ts"
-      ],
-      "@tokapu/mef": [
-        "./packages/mef/src/index.ts"
-      ],
-      "@tokapu/sunat": [
-        "./packages/sunat/src/index.ts"
-      ]
-    }
+    "customConditions": [
+      "@tokapu/source"
+    ]
   },
   "include": [
     "packages/*/src",

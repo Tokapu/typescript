@@ -19,7 +19,7 @@
   "scripts": {
     "build": "bun run --filter './packages/*' build",
     "typecheck": "tsc --project tsconfig.json",
-    "test": "bun test --pass-with-no-tests",
+    "test": "bun --conditions=@tokapu/source test --pass-with-no-tests",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
