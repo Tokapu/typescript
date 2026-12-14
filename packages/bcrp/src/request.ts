@@ -12,19 +12,28 @@ export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 
 export type Transport = { fetch: Fetch; timeoutMs: number };
 
-export async function requestJson<TSchema extends z.ZodType>(
+export function unexpectedResponse(url: string, options?: ErrorOptions): BcrpResponseError {
+	return new BcrpResponseError(
+		`Unexpected response from ${url}: unknown series code, or request blocked`,
+		options,
+	);
+}
+
+/** Sends a GET and reads its body, turning every failure into a `BcrpError`. */
+export async function request<TBody>(
 	url: string,
-	schema: TSchema,
+	read: (response: Response) => Promise<TBody>,
 	{ fetch, timeoutMs }: Transport,
 	signal?: AbortSignal,
-): Promise<z.output<TSchema>> {
+): Promise<TBody> {
 	const timeout = AbortSignal.timeout(timeoutMs);
-	const toFailure = (options: ErrorOptions, fallback: Error): Error => {
+	const toFailure = (cause: ErrorOptions["cause"]): Error => {
 		if (signal?.aborted) return new BcrpAbortError();
 		if (timeout.aborted) return new BcrpTimeoutError(timeoutMs);
-		return options.cause instanceof SyntaxError ? fallback : new BcrpNetworkError(options);
+		return cause instanceof SyntaxError
+			? unexpectedResponse(url, { cause })
+			: new BcrpNetworkError({ cause });
 	};
-	const unexpected = `Unexpected response from ${url}: unknown series code, or request blocked`;
 
 	let response: Response;
 	try {
@@ -33,16 +42,29 @@ export async function requestJson<TSchema extends z.ZodType>(
 			signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
 		});
 	} catch (cause) {
-		throw toFailure({ cause }, new BcrpNetworkError({ cause }));
+		throw toFailure(cause);
 	}
 	if (response.status !== 200) throw new BcrpHttpError(response.status);
 
-	let result: z.ZodSafeParseResult<z.output<TSchema>>;
 	try {
-		result = schema.safeParse(await response.json());
+		return await read(response);
 	} catch (cause) {
-		throw toFailure({ cause }, new BcrpResponseError(unexpected, { cause }));
+		throw toFailure(cause);
 	}
-	if (!result.success) throw new BcrpResponseError(unexpected, { cause: result.error });
+}
+
+export async function requestJson<TSchema extends z.ZodType>(
+	url: string,
+	schema: TSchema,
+	transport: Transport,
+	signal?: AbortSignal,
+): Promise<z.output<TSchema>> {
+	const result = await request(
+		url,
+		async (response) => schema.safeParse(await response.json()),
+		transport,
+		signal,
+	);
+	if (!result.success) throw unexpectedResponse(url, { cause: result.error });
 	return result.data;
 }

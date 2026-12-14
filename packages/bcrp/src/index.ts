@@ -1,3 +1,5 @@
+export type { CatalogEntry, Frequency } from "./catalog/entry.js";
+export type { CatalogQuery } from "./catalog/search.js";
 export { createBcrpClient, type BcrpClient, type BcrpClientOptions } from "./client.js";
 export {
 	BcrpAbortError,
