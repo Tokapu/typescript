@@ -1,0 +1,16 @@
+{
+  "operationId": "getSeriesChart",
+  "checked": "2026-12-13",
+  "request": {
+    "method": "GET",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN43620MM/grafico/2026-8/2026-9",
+    "headers": {}
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=UTF-8"
+    },
+    "body": "\t\t<!doctype html>\r\n\t<html>\r\n\r\n\t<head><script src=\"/oly-Almost-That-hane-Sey-a-sleepe-Atter-Macduffe\" async></script>\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t\r\n\t\t<style>\r\n\t\t\thtml {\r\n\t\t\t\tdisplay: none\r\n\t\t\t}\r\n\t\t</style>\r\n\t\t<script>\r\n\t\t\tif (self == top) {\r\n\t\t\t\tdocument.documentElement.style.display = 'block';\r\n\t\t\t} else {\r\n\t\t\t\ttop.location = self.location;\r\n\t\t\t}\r\n\t\t</script>\r\n\t\t<meta http-equiv=\"X-Frame-Options\" content=\"SAMEORIGIN\">\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<title>BCRPData</title>\r\n\r\n\t\t<link type=\"text"
+  }
+}

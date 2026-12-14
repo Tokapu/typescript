@@ -1,0 +1,16 @@
+{
+  "operationId": "getSeriesMetadata",
+  "checked": "2026-12-13",
+  "request": {
+    "method": "GET",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/metadata",
+    "headers": {}
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/vnd.ms-excel; charset='utf-8'"
+    },
+    "body": "Código de serie;Categoría de serie;Grupo de serie;Nombre de serie;Descripción de la serie;Metodología de la serie;Unidad de medida;Escala;Geografía (País, Región de Perú);Fuente;Frecuencia;Fecha de creación;Grupo de publicación;Área que publica;Fecha de actualización;Fecha de inicio;Fecha de fin;Memo;"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "operationId": "getSeriesHtml",
+  "checked": "2026-12-13",
+  "request": {
+    "method": "GET",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN43620MM/html/2026-8/2026-9",
+    "headers": {}
+  },
+  "response": {
+    "status": 302,
+    "headers": {
+      "content-type": "text/html; charset=UTF-8",
+      "location": "/estadisticas/series/mensuales/"
+    },
+    "body": ""
+  }
+}

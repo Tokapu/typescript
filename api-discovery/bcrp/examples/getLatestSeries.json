@@ -1,0 +1,40 @@
+{
+  "operationId": "getLatestSeries",
+  "checked": "2026-12-13",
+  "request": {
+    "method": "GET",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04637PD/json",
+    "headers": {}
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=UTF-8"
+    },
+    "body": {
+      "config": {
+        "title": "Tipo de cambio",
+        "series": [
+          {
+            "name": "Tipo de cambio - TC Interbancario (S/ por US$) - Compra",
+            "dec": "3"
+          }
+        ]
+      },
+      "periods": [
+        {
+          "name": "04.Ago.26",
+          "values": [
+            "3.38871428571429"
+          ]
+        },
+        {
+          "name": "05.Ago.26",
+          "values": [
+            "3.38742857142857"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,651 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BCRPData API",
+    "version": "2026-12-13"
+  },
+  "servers": [
+    {
+      "url": "https://estadisticas.bcrp.gob.pe"
+    }
+  ],
+  "paths": {
+    "/estadisticas/series/api/{codes}/json": {
+      "get": {
+        "operationId": "getLatestSeries",
+        "summary": "Latest periods",
+        "x-status": "verified",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Series data. Served as text/html.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/{codes}/json/{period}": {
+      "get": {
+        "operationId": "getSeriesPeriod",
+        "summary": "One period",
+        "x-status": "verified",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "description": "Single period.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Series data. Served as text/html.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/{codes}/json/{start}/{end}": {
+      "get": {
+        "operationId": "getSeriesRange",
+        "summary": "Period range",
+        "x-status": "verified",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "start",
+            "in": "path",
+            "required": true,
+            "description": "First period. Monthly/quarterly observed: YYYY-M (monthly), YYYY-Q (quarterly); daily: YYYY-M-D; annual: YYYY.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "end",
+            "in": "path",
+            "required": true,
+            "description": "Last period, same format as start.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Series data. Served as text/html.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/{codes}/json/{start}/{end}/{language}": {
+      "get": {
+        "operationId": "getSeriesRangeByLanguage",
+        "summary": "Period range with language",
+        "x-status": "verified",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "start",
+            "in": "path",
+            "required": true,
+            "description": "First period. Monthly/quarterly observed: YYYY-M (monthly), YYYY-Q (quarterly); daily: YYYY-M-D; annual: YYYY.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "end",
+            "in": "path",
+            "required": true,
+            "description": "Last period, same format as start.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "language",
+            "in": "path",
+            "required": true,
+            "description": "esp (default) or ing.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "esp",
+                "ing"
+              ]
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Series data. Served as text/html.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/{codes}/xml/{start}/{end}": {
+      "get": {
+        "operationId": "getSeriesXml",
+        "summary": "Period range as xml",
+        "x-status": "verified",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "start",
+            "in": "path",
+            "required": true,
+            "description": "First period. Monthly/quarterly observed: YYYY-M (monthly), YYYY-Q (quarterly); daily: YYYY-M-D; annual: YYYY.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "end",
+            "in": "path",
+            "required": true,
+            "description": "Last period, same format as start.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Period range as xml",
+            "content": {
+              "text/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/{codes}/jsonp/{start}/{end}": {
+      "get": {
+        "operationId": "getSeriesJsonp",
+        "summary": "Period range as jsonp",
+        "x-status": "verified",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "start",
+            "in": "path",
+            "required": true,
+            "description": "First period. Monthly/quarterly observed: YYYY-M (monthly), YYYY-Q (quarterly); daily: YYYY-M-D; annual: YYYY.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "end",
+            "in": "path",
+            "required": true,
+            "description": "Last period, same format as start.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Period range as jsonp",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/{codes}/csv/{start}/{end}": {
+      "get": {
+        "operationId": "getSeriesCsv",
+        "summary": "Period range as csv",
+        "x-status": "verified",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "start",
+            "in": "path",
+            "required": true,
+            "description": "First period. Monthly/quarterly observed: YYYY-M (monthly), YYYY-Q (quarterly); daily: YYYY-M-D; annual: YYYY.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "end",
+            "in": "path",
+            "required": true,
+            "description": "Last period, same format as start.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Period range as csv",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/{codes}/txt/{start}/{end}": {
+      "get": {
+        "operationId": "getSeriesTxt",
+        "summary": "Period range as txt",
+        "x-status": "verified",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "start",
+            "in": "path",
+            "required": true,
+            "description": "First period. Monthly/quarterly observed: YYYY-M (monthly), YYYY-Q (quarterly); daily: YYYY-M-D; annual: YYYY.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "end",
+            "in": "path",
+            "required": true,
+            "description": "Last period, same format as start.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Period range as txt",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/{codes}/grafico/{start}/{end}": {
+      "get": {
+        "operationId": "getSeriesChart",
+        "summary": "Period range as grafico",
+        "x-status": "verified",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "start",
+            "in": "path",
+            "required": true,
+            "description": "First period. Monthly/quarterly observed: YYYY-M (monthly), YYYY-Q (quarterly); daily: YYYY-M-D; annual: YYYY.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "end",
+            "in": "path",
+            "required": true,
+            "description": "Last period, same format as start.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Period range as grafico",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/{codes}/html/{start}/{end}": {
+      "get": {
+        "operationId": "getSeriesHtml",
+        "summary": "Redirects to a web page instead of returning a table",
+        "x-status": "verified",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "start",
+            "in": "path",
+            "required": true,
+            "description": "First period. Monthly/quarterly observed: YYYY-M (monthly), YYYY-Q (quarterly); daily: YYYY-M-D; annual: YYYY.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "end",
+            "in": "path",
+            "required": true,
+            "description": "Last period, same format as start.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirects to a web page instead of returning a table"
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/{codes}/xls/{start}/{end}": {
+      "get": {
+        "operationId": "getSeriesXls",
+        "summary": "Period range as XLS",
+        "x-status": "unverified",
+        "x-unverified-reason": "answers 200 with application/vnd.ms-excel, but request.sh cannot keep binary bodies, so the file was not checked",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "description": "One to ten series codes of the same frequency, joined with '-'. Without codes the server redirects to the help page.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "start",
+            "in": "path",
+            "required": true,
+            "description": "First period. Monthly/quarterly observed: YYYY-M (monthly), YYYY-Q (quarterly); daily: YYYY-M-D; annual: YYYY.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          },
+          {
+            "name": "end",
+            "in": "path",
+            "required": true,
+            "description": "Last period, same format as start.",
+            "schema": {
+              "type": "string"
+            },
+            "x-status": "verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Period range as XLS",
+            "content": {
+              "application/vnd.ms-excel": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estadisticas/series/api/": {
+      "post": {
+        "operationId": "querySeries",
+        "summary": "POST query with series, formato, fechaini, fechafin, idioma",
+        "x-status": "unverified",
+        "x-unverified-reason": "POST needs the user's approval and was not sent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "POST query with series, formato, fechaini, fechafin, idioma"
+          }
+        }
+      }
+    },
+    "/estadisticas/series/metadata": {
+      "get": {
+        "operationId": "getSeriesMetadata",
+        "summary": "Full series catalog as ';' separated CSV, not UTF-8",
+        "x-status": "verified",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Full series catalog as ';' separated CSV, not UTF-8",
+            "content": {
+              "application/vnd.ms-excel": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SeriesResponse": {
+        "type": "object",
+        "required": [
+          "config",
+          "periods"
+        ],
+        "properties": {
+          "config": {
+            "type": "object",
+            "required": [
+              "title",
+              "series"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "series": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "dec"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "dec": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "periods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "values"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

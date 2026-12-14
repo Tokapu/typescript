@@ -1,0 +1,34 @@
+{
+  "operationId": "getSeriesPeriod",
+  "checked": "2026-12-13",
+  "request": {
+    "method": "GET",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN43620MM/json/2026-8",
+    "headers": {}
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=UTF-8"
+    },
+    "body": {
+      "config": {
+        "title": "Saldo de obligaciones domésticas de las empresas bancarias en MN por institución - Sector Privado (millones S/)",
+        "series": [
+          {
+            "name": "Saldo de obligaciones domésticas de las empresas bancarias en MN por institución - Sector Privado (millones S/) - Depósitos - Efectibank",
+            "dec": "0"
+          }
+        ]
+      },
+      "periods": [
+        {
+          "name": "Ago.2026",
+          "values": [
+            "1279.463"
+          ]
+        }
+      ]
+    }
+  }
+}
