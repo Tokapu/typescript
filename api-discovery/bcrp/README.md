@@ -33,8 +33,19 @@ None. Status: verified
 
 - JSON: `config.title`, `config.series[] {name, dec}`, `periods[] {name, values[]}`. `values` follows the order of `series`, which is NOT the order of the requested codes: request one code at a time to map data to codes. Values and `dec` are strings. Missing data is `"n.d."`.
 - JSON does not return series codes.
-- Period names: daily `01.Oct.26`, monthly `Ago.2026`, quarterly `T3.25`, annual `2022`. XML monthly uses `Ago.26`.
-- `ing` changes month names only; series names stay in Spanish.
+- Period names in JSON:
+
+| Frequency | `esp` | `ing` |
+| --- | --- | --- |
+| Daily | `01.Set.25` | `01.Set.25`, `01.Jan.25` |
+| Monthly | `Sep.2024`, `Ene.2024` | `Sep.2024`, `Jan.2024` |
+| Quarterly | `T1.78` | `Q1.78` |
+| Annual | `2022` | `2022` |
+
+- Months: `Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic` and `Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec`. Daily September is `Set` in both languages.
+- XML monthly uses `Ago.26`.
+- `ing` changes month and quarter names only; series names stay in Spanish.
+- Catalog start dates: daily from 1991, quarterly from 1978, so two digit years span less than a century.
 - Quarterly request periods were probed as `2025-1/2025-4`, annual as `2020/2022`, daily as `2026-10-1/2026-10-6`.
 - Catalog columns: code, category, group, name, description, methodology, unit, scale, geography, source, frequency, creation date, publication group, area, update date, start date, end date, memo. Observed: 17167 series (monthly 8177, annual 6144, quarterly 2727, daily 119).
 
@@ -45,6 +56,7 @@ Errors do not use HTTP status codes. Every case below was observed.
 | Case | Response |
 | --- | --- |
 | Unknown code | 200, HTML page with a bot protection script, or an empty HTML page |
+| Intermittent bot protection | 200, HTML page for a valid request that answered JSON when repeated |
 | Range with no data, reversed range, invalid period | 200, `periods: []` |
 | Mixed frequencies | 200, only the series of the first code's frequency |
 | Valid and unknown codes | 200, only the valid series |

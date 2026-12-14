@@ -6,6 +6,7 @@ export {
 	BcrpError,
 	BcrpHttpError,
 	BcrpNetworkError,
+	BcrpPeriodError,
 	BcrpResponseError,
 	BcrpTimeoutError,
 	BcrpValidationError,
